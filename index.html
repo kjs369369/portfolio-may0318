@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="김진수 | AI 크리에이터 & 작가 - AI 아트, 저서, 교육 포트폴리오">
+  <meta property="og:title" content="김진수 | AI 크리에이터 & 작가">
+  <meta property="og:description" content="AI를 비즈니스 자산으로 전환하는 실무형 교육 · AI 아트 · 저서 20권+">
+  <meta property="og:type" content="website">
+  <title>김진수 | AI 크리에이터 & 작가</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ========== CSS Variables ========== */
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #0a0a0a;
+      --bg-card: #111111;
+      --bg-card-hover: #1a1a1a;
+      --accent: #06abec;
+      --accent-light: #9de3ff;
+      --highlight-gold: #fdb108;
+      --highlight-red: #ef1515;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --text-muted: #666666;
+      --border: #1e1e1e;
+      --font-main: 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 1200px;
+      --section-padding: 100px 0;
+    }
+
+    /* ========== Reset ========== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== Navigation ========== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      font-weight: 400;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-light);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #000;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light);
+    }
+
+    /* Mobile Menu */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* ========== Hero ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(6, 171, 236, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(157, 227, 255, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 171, 236, 0.1);
+      border: 1px solid rgba(6, 171, 236, 0.3);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent-light);
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 300;
+      color: var(--accent-light);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #000;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ========== Section Common ========== */
+    .section {
+      padding: var(--section-padding);
+      position: relative;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ========== Portfolio / Gallery ========== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .gallery-card {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.4s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(6, 171, 236, 0.15);
+    }
+
+    .gallery-card-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .gallery-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.9) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-card:hover .gallery-card-overlay {
+      opacity: 1;
+    }
+
+    .gallery-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .gallery-card-tag {
+      font-size: 0.75rem;
+      color: var(--accent-light);
+      font-family: var(--font-mono);
+    }
+
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, rgba(6, 171, 236, 0.15), rgba(157, 227, 255, 0.08));
+      border: 1px solid rgba(6, 171, 236, 0.4);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-light);
+      transition: all 0.3s;
+    }
+
+    .portfolio-link:hover {
+      background: linear-gradient(135deg, rgba(6, 171, 236, 0.25), rgba(157, 227, 255, 0.15));
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ========== Books ========== */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .book-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .book-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, rgba(6, 171, 236, 0.2), rgba(157, 227, 255, 0.1));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .book-info h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .book-info .book-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .book-highlight {
+      border-color: var(--highlight-gold) !important;
+    }
+
+    .book-highlight .book-icon {
+      background: linear-gradient(135deg, rgba(253, 177, 8, 0.2), rgba(253, 177, 8, 0.1));
+      color: var(--highlight-gold);
+    }
+
+    /* ========== Exhibitions ========== */
+    .exhibitions-timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .exhibitions-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-light), transparent);
+    }
+
+    .exhibition-item {
+      position: relative;
+      padding: 16px 0 32px 24px;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .exhibition-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+      transition: all 0.5s ease;
+    }
+
+    .exhibition-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 22px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 2px solid var(--bg-primary);
+    }
+
+    .exhibition-year {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .exhibition-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .exhibition-venue {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== Stats ========== */
+    .stats-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 40px 16px;
+    }
+
+    .stat-icon {
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .stat-number {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      font-family: var(--font-mono);
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-suffix {
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* ========== About ========== */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .about-text strong {
+      color: var(--text-primary);
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .about-tag {
+      padding: 6px 14px;
+      background: rgba(6, 171, 236, 0.1);
+      border: 1px solid rgba(6, 171, 236, 0.2);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent-light);
+    }
+
+    .about-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .credential-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s;
+    }
+
+    .credential-card:hover {
+      border-color: var(--accent);
+    }
+
+    .credential-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .credential-icon.google { background: rgba(66, 133, 244, 0.15); color: #4285F4; }
+    .credential-icon.anthropic { background: rgba(217, 119, 87, 0.15); color: #D97757; }
+    .credential-icon.award { background: rgba(253, 177, 8, 0.15); color: var(--highlight-gold); }
+
+    .credential-info h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .credential-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== Awards ========== */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 16px;
+    }
+
+    .award-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+
+    .award-card:hover {
+      border-color: var(--highlight-gold);
+    }
+
+    .award-badge {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, rgba(253, 177, 8, 0.2), rgba(239, 21, 21, 0.1));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--highlight-gold);
+    }
+
+    .award-info h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .award-info .award-year {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* ========== CTA Section ========== */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 100px 0;
+    }
+
+    .cta-section .section-title {
+      margin-bottom: 16px;
+    }
+
+    .cta-section .section-desc {
+      margin: 0 auto 40px auto;
+      text-align: center;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-highlight {
+      background: var(--highlight-red);
+      color: #fff;
+    }
+
+    .btn-highlight:hover {
+      background: #ff2a2a;
+    }
+
+    .cta-contact {
+      margin-top: 32px;
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .cta-contact-item i {
+      color: var(--accent);
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-info {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 2;
+    }
+
+    .footer-info strong {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ========== Scroll Animations ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ========== Mobile Menu ========== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 12px 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:last-child {
+      border: none;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent-light);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 1024px) {
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --section-padding: 64px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta.desktop {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .hero-name {
+        letter-spacing: -1px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn-primary,
+      .hero-buttons .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0;
+      }
+
+      .stat-item {
+        padding: 24px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cta-contact {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== Navigation ========== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">김진수 <span>|</span> AICLab</a>
+      <ul class="nav-links">
+        <li><a href="#portfolio">포트폴리오</a></li>
+        <li><a href="#books">저서</a></li>
+        <li><a href="#exhibitions">전시</a></li>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#awards">수상</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta desktop">강의 문의</a>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+        <i data-lucide="menu" style="width:24px;height:24px;"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#portfolio" onclick="closeMobile()">포트폴리오</a>
+    <a href="#books" onclick="closeMobile()">저서</a>
+    <a href="#exhibitions" onclick="closeMobile()">전시</a>
+    <a href="#about" onclick="closeMobile()">소개</a>
+    <a href="#awards" onclick="closeMobile()">수상</a>
+    <a href="#contact" onclick="closeMobile()">강의 문의</a>
+  </div>
+
+  <!-- ========== Hero ========== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">AI Creator & Writer</div>
+        <h1 class="hero-name">김진수</h1>
+        <p class="hero-title">AI 크리에이터 & 작가</p>
+        <p class="hero-desc">
+          AI 아트, 저서 20권+, 전시 12회. AI를 활용한 창작의 모든 가능성을 탐구하고,
+          그 경험을 교육으로 나누는 AI 콘텐츠 크리에이터입니다.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">
+            <i data-lucide="send" style="width:18px;height:18px;"></i>
+            강의·협업 문의
+          </a>
+          <a href="https://www.aiclab.kr/" target="_blank" class="btn-secondary">
+            <i data-lucide="external-link" style="width:18px;height:18px;"></i>
+            AICLab 바로가기
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <i data-lucide="chevron-down" style="width:16px;height:16px;"></i>
+    </div>
+  </section>
+
+  <!-- ========== Portfolio / AI Art Gallery ========== -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">AI 아트 갤러리</h2>
+        <p class="section-desc">AI와 인간의 감성이 만나 탄생한 작품들. 디지털 캔버스 위에 새로운 예술의 언어를 씁니다.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card fade-in fade-in-delay-1">
+          <div class="gallery-card-bg" style="background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);">
+            <span style="color:var(--accent-light);">공존 (共存)</span>
+          </div>
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-title">공존 (共存)</span>
+            <span class="gallery-card-tag">2026 · 돈화문갤러리</span>
+          </div>
+        </div>
+        <div class="gallery-card fade-in fade-in-delay-2">
+          <div class="gallery-card-bg" style="background: linear-gradient(135deg, #2d1b3d, #44318d, #8265a7);">
+            <span style="color:var(--accent-light);">쉼의 온도</span>
+          </div>
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-title">쉼의 온도</span>
+            <span class="gallery-card-tag">2025 · 돈화문갤러리</span>
+          </div>
+        </div>
+        <div class="gallery-card fade-in fade-in-delay-3">
+          <div class="gallery-card-bg" style="background: linear-gradient(135deg, #1b2d2d, #2d5f3e, #4a9e6e);">
+            <span style="color:var(--accent-light);">사랑의 결</span>
+          </div>
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-title">사랑의 결</span>
+            <span class="gallery-card-tag">2025 · 돈화문갤러리</span>
+          </div>
+        </div>
+        <div class="gallery-card fade-in fade-in-delay-1">
+          <div class="gallery-card-bg" style="background: linear-gradient(135deg, #2d1b1b, #5f2d2d, #9e4a4a);">
+            <span style="color:var(--accent-light);">봄과 생명</span>
+          </div>
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-title">봄과 생명</span>
+            <span class="gallery-card-tag">2025 · 돈화문갤러리</span>
+          </div>
+        </div>
+        <div class="gallery-card fade-in fade-in-delay-2">
+          <div class="gallery-card-bg" style="background: linear-gradient(135deg, #1b1b2d, #3d2d5f, #6e4a9e);">
+            <span style="color:var(--accent-light);">치유</span>
+          </div>
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-title">치유</span>
+            <span class="gallery-card-tag">2025 · 성수 연리단길 스페이스 큐</span>
+          </div>
+        </div>
+        <div class="gallery-card fade-in fade-in-delay-3">
+          <div class="gallery-card-bg" style="background: linear-gradient(135deg, #2d2d1b, #5f5f2d, #9e9e4a);">
+            <span style="color:var(--accent-light);">공감</span>
+          </div>
+          <div class="gallery-card-overlay">
+            <span class="gallery-card-title">AI아트 공감과 소통</span>
+            <span class="gallery-card-tag">2025 · 돈화문갤러리</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in" style="text-align:center;">
+        <a href="https://www.canva.com/design/DAG_x_opzuo/zcUj4e5_M-xXkQuvDu3B7A/view?utm_content=DAG_x_opzuo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h073a269102" target="_blank" class="portfolio-link">
+          <i data-lucide="image" style="width:20px;height:20px;"></i>
+          Portfolio by kimjinsoo — 전체 작품 보기
+          <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ========== Books ========== -->
+  <section class="section" id="books">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Publications</p>
+        <h2 class="section-title">저서 <span style="color:var(--accent);">20권+</span></h2>
+        <p class="section-desc">AI 기술서부터 아트북, 시화집까지. 다양한 장르를 넘나드는 집필 활동.</p>
+      </div>
+      <div class="books-grid">
+        <div class="book-card book-highlight fade-in">
+          <div class="book-icon"><i data-lucide="star" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>AI가 고객을 데려오는 시대 — GEO마케팅 완전정복</h3>
+            <span class="book-meta">미디어북 · 2026</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>이것이 GEO 마케팅이다</h3>
+            <span class="book-meta">두온교육 · 2026</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>AI Agent가 공무를 바꾼다</h3>
+            <span class="book-meta">두온교육 · 2026</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>전 국민이 알아야 할 AI리터러시</h3>
+            <span class="book-meta">미디어북 · 2025</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>프롬프트를 만드는 프롬프트 GPTs&Gems</h3>
+            <span class="book-meta">성안당 · 2025</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>AI와 디지털 혁명</h3>
+            <span class="book-meta">두온교육 · 2025</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="palette" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>캔버스 아트집 · 시화집 시리즈</h3>
+            <span class="book-meta">두온교육 · 2025~2026 · 7권</span>
+          </div>
+        </div>
+        <div class="book-card fade-in">
+          <div class="book-icon"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+          <div class="book-info">
+            <h3>나만 알고 싶은 챗GPT 업무효율화 비법 외 다수</h3>
+            <span class="book-meta">미디어북 · 2023~2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Stats ========== -->
+  <section class="stats-section section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-in">
+          <div class="stat-icon"><i data-lucide="mic" style="width:28px;height:28px;"></i></div>
+          <div class="stat-number"><span class="counter" data-target="500">0</span><span class="stat-suffix">+</span></div>
+          <div class="stat-label">강의 횟수</div>
+        </div>
+        <div class="stat-item fade-in fade-in-delay-1">
+          <div class="stat-icon"><i data-lucide="users" style="width:28px;height:28px;"></i></div>
+          <div class="stat-number"><span class="counter" data-target="2000">0</span><span class="stat-suffix">+</span></div>
+          <div class="stat-label">교육생</div>
+        </div>
+        <div class="stat-item fade-in fade-in-delay-2">
+          <div class="stat-icon"><i data-lucide="brush" style="width:28px;height:28px;"></i></div>
+          <div class="stat-number"><span class="counter" data-target="151">0</span><span class="stat-suffix">명</span></div>
+          <div class="stat-label">AI 신예 아티스트 배출</div>
+        </div>
+        <div class="stat-item fade-in fade-in-delay-3">
+          <div class="stat-icon"><i data-lucide="pen-tool" style="width:28px;height:28px;"></i></div>
+          <div class="stat-number"><span class="counter" data-target="87">0</span><span class="stat-suffix">명</span></div>
+          <div class="stat-label">수강생 공저 작가</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Exhibitions Timeline ========== -->
+  <section class="section" id="exhibitions">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Exhibitions</p>
+        <h2 class="section-title">전시 이력</h2>
+        <p class="section-desc">AI 아트의 새로운 지평을 열어가는 전시 활동. 관객과 AI 예술의 접점을 만듭니다.</p>
+      </div>
+      <div class="exhibitions-timeline">
+        <div class="exhibition-item">
+          <div class="exhibition-year">2026.03</div>
+          <div class="exhibition-name">ART전시회 '공존' (주최)</div>
+          <div class="exhibition-venue">돈화문갤러리</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2025.08</div>
+          <div class="exhibition-name">ART전시회 '쉼의 온도' (주최)</div>
+          <div class="exhibition-venue">돈화문갤러리</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2025.05</div>
+          <div class="exhibition-name">ART전시회 '사랑의 결' (주최)</div>
+          <div class="exhibition-venue">돈화문갤러리</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2025.02</div>
+          <div class="exhibition-name">ART전시회 '봄과 생명' (주최)</div>
+          <div class="exhibition-venue">돈화문갤러리</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2025.02</div>
+          <div class="exhibition-name">ART전시회 '치유'</div>
+          <div class="exhibition-venue">성수 연리단길 스페이스 큐</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2025.01</div>
+          <div class="exhibition-name">AI아트 공감과 소통 전시회 (주최)</div>
+          <div class="exhibition-venue">돈화문갤러리</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2024.11</div>
+          <div class="exhibition-name">하남 AI아트 무비 영화제 — AI아트 부문 수상</div>
+          <div class="exhibition-venue" style="color:var(--highlight-gold);">최우수상 수상</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2024.10</div>
+          <div class="exhibition-name">AI ART 개인전</div>
+          <div class="exhibition-venue">장당도서관</div>
+        </div>
+        <div class="exhibition-item">
+          <div class="exhibition-year">2024.09</div>
+          <div class="exhibition-name">AI 시화 웹툰 전시회</div>
+          <div class="exhibition-venue">조형갤러리</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ========== About ========== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">About</p>
+        <h2 class="section-title">AI로 창작의 경계를 넓히다</h2>
+      </div>
+      <div class="about-content">
+        <div class="about-text fade-in">
+          <p>
+            <strong>김진수</strong>는 GEO마케팅연구원 부원장이자 AICLab 연구소장으로,
+            AI 기술을 활용한 콘텐츠 창작과 교육 분야에서 활동하고 있습니다.
+          </p>
+          <p>
+            <strong>20권 이상의 저서</strong>를 집필하고, <strong>12회 이상의 AI 아트 전시</strong>를
+            기획·주최하며, <strong>500회 이상의 강의</strong>를 통해 2,000명 넘는 교육생에게
+            AI 활용 역량을 전달해왔습니다.
+          </p>
+          <p>
+            특히 수강생들과 함께하는 <strong>공저 출간 프로젝트</strong>(87명 참여)와
+            <strong>AI 신예 아티스트 양성 프로그램</strong>(151명 배출)을 통해,
+            혼자가 아닌 함께 성장하는 크리에이터 생태계를 만들어가고 있습니다.
+          </p>
+          <div class="about-tags">
+            <span class="about-tag">AI 콘텐츠활용전문가</span>
+            <span class="about-tag">GEO마케팅 전문가</span>
+            <span class="about-tag">노코드 개발</span>
+            <span class="about-tag">생성AI 프롬프트전문가</span>
+            <span class="about-tag">AI영상제작 전문가</span>
+            <span class="about-tag">맞춤형 GPTs 전문가</span>
+          </div>
+        </div>
+        <div class="about-credentials fade-in fade-in-delay-2">
+          <div class="credential-card">
+            <div class="credential-icon google">G</div>
+            <div class="credential-info">
+              <h4>Google Certified Educator Level 1 & 2</h4>
+              <p>Google for Education</p>
+            </div>
+          </div>
+          <div class="credential-card">
+            <div class="credential-icon google">G</div>
+            <div class="credential-info">
+              <h4>Gemini Certified Educator</h4>
+              <p>Google for Education</p>
+            </div>
+          </div>
+          <div class="credential-card">
+            <div class="credential-icon anthropic">A</div>
+            <div class="credential-info">
+              <h4>Claude 101 Certificate</h4>
+              <p>Anthropic Education</p>
+            </div>
+          </div>
+          <div class="credential-card">
+            <div class="credential-icon award">P</div>
+            <div class="credential-info">
+              <h4>Prompt Engineer · ESG컨설턴트 1급</h4>
+              <p>AI챗봇강사컨설턴트 · 저작권관리사 2급</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ========== Awards ========== -->
+  <section class="section" id="awards">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Awards</p>
+        <h2 class="section-title">수상 이력</h2>
+      </div>
+      <div class="awards-grid">
+        <div class="award-card fade-in">
+          <div class="award-badge"><i data-lucide="trophy" style="width:22px;height:22px;"></i></div>
+          <div class="award-info">
+            <h3>생성형AI강사대상 (AI 기술 강의 부문)</h3>
+            <span class="award-year">2025</span>
+          </div>
+        </div>
+        <div class="award-card fade-in">
+          <div class="award-badge"><i data-lucide="trophy" style="width:22px;height:22px;"></i></div>
+          <div class="award-info">
+            <h3>하남 AI 뮤직 무비 영화제 — AI아트 부문 최우수상</h3>
+            <span class="award-year">2024</span>
+          </div>
+        </div>
+        <div class="award-card fade-in">
+          <div class="award-badge"><i data-lucide="trophy" style="width:22px;height:22px;"></i></div>
+          <div class="award-info">
+            <h3>대한민국인공지능영화제 심사위원 스페셜상</h3>
+            <span class="award-year">2024</span>
+          </div>
+        </div>
+        <div class="award-card fade-in">
+          <div class="award-badge"><i data-lucide="trophy" style="width:22px;height:22px;"></i></div>
+          <div class="award-info">
+            <h3>인공지능콘텐츠 강사경진대회 대상</h3>
+            <span class="award-year">2023</span>
+          </div>
+        </div>
+        <div class="award-card fade-in">
+          <div class="award-badge"><i data-lucide="trophy" style="width:22px;height:22px;"></i></div>
+          <div class="award-info">
+            <h3>아시아리더대상 — 아시아인공지능산업기술발전 부문</h3>
+            <span class="award-year">2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">함께 만들어갈 <span style="color:var(--accent);">다음 프로젝트</span></h2>
+        <p class="section-desc">강의, 워크숍, 전시 협업, 콘텐츠 제작 등 어떤 형태든 편하게 문의해주세요.</p>
+      </div>
+      <div class="cta-buttons fade-in">
+        <a href="mailto:info@aiclab2020.com" class="btn-primary" style="background:var(--highlight-red);color:#fff;">
+          <i data-lucide="mail" style="width:18px;height:18px;"></i>
+          이메일 문의하기
+        </a>
+        <a href="https://www.aiclab.kr/" target="_blank" class="btn-primary">
+          <i data-lucide="globe" style="width:18px;height:18px;"></i>
+          AICLab 프로그램 보기
+        </a>
+        <a href="tel:010-8921-9536" class="btn-secondary">
+          <i data-lucide="phone" style="width:18px;height:18px;"></i>
+          전화 문의
+        </a>
+      </div>
+      <div class="cta-contact fade-in">
+        <div class="cta-contact-item">
+          <i data-lucide="mail" style="width:16px;height:16px;color:var(--accent);"></i>
+          info@aiclab2020.com
+        </div>
+        <div class="cta-contact-item">
+          <i data-lucide="phone" style="width:16px;height:16px;color:var(--accent);"></i>
+          010-8921-9536
+        </div>
+        <div class="cta-contact-item">
+          <i data-lucide="globe" style="width:16px;height:16px;color:var(--accent);"></i>
+          aiclab.kr
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <strong>KAEA & AICLab</strong> &nbsp; 대표자: 김진수<br>
+          <a href="https://www.aiclab.kr/" target="_blank" style="color:var(--accent);">aiclab.kr</a><br>
+          연락처: 010-8921-9536<br>
+          이메일: info@aiclab2020.com
+        </div>
+        <div class="footer-links">
+          <a href="https://www.aiclab.kr/" target="_blank" aria-label="AICLab 웹사이트">
+            <i data-lucide="globe" style="width:18px;height:18px;"></i>
+          </a>
+          <a href="mailto:info@aiclab2020.com" aria-label="이메일">
+            <i data-lucide="mail" style="width:18px;height:18px;"></i>
+          </a>
+          <a href="tel:010-8921-9536" aria-label="전화">
+            <i data-lucide="phone" style="width:18px;height:18px;"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 KAEA & AICLab. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JavaScript ========== -->
+  <script>
+    // Initialize Lucide icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    // Mobile menu toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let menuOpen = false;
+
+    navToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+    });
+
+    function closeMobile() {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+    }
+
+    // Scroll animations with IntersectionObserver
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Counter animation
+          if (entry.target.querySelector('.counter')) {
+            const counters = entry.target.querySelectorAll('.counter');
+            counters.forEach(counter => {
+              if (counter.dataset.animated) return;
+              counter.dataset.animated = 'true';
+              const target = parseInt(counter.dataset.target);
+              const duration = 2000;
+              const startTime = performance.now();
+
+              function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(target * easeOut).toLocaleString();
+                if (progress < 1) {
+                  requestAnimationFrame(updateCounter);
+                } else {
+                  counter.textContent = target.toLocaleString();
+                }
+              }
+              requestAnimationFrame(updateCounter);
+            });
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observe all fade-in elements
+    document.querySelectorAll('.fade-in, .exhibition-item, .stat-item').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 100;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + sectionId) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
